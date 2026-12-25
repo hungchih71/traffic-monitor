@@ -1,0 +1,15 @@
+[Unit]
+Description=Muse Traffic Monitor Collector
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/traffic-monitor
+EnvironmentFile=/opt/traffic-monitor/snmp.env
+ExecStart=/usr/bin/python3 /opt/traffic-monitor/collector.py --config /opt/traffic-monitor/config.json --db /opt/traffic-monitor/traffic.db --loop 60
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

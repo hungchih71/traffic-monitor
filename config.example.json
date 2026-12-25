@@ -1,0 +1,74 @@
+{
+ "devices": [
+  {
+   "community_env": "SNMP_COMMUNITY",
+   "host": "192.168.1.1",
+   "interfaces": [
+    "wan1",
+    "internal"
+   ],
+   "name": "FortiGate-60E",
+   "type": "network"
+  },
+  {
+   "community_env": "SNMP_COMMUNITY",
+   "host": "192.168.1.2",
+   "name": "Core-Switch",
+   "type": "network"
+  },
+  {
+   "community_env": "SNMP_COMMUNITY",
+   "host": "192.168.1.10",
+   "name": "WinServer-AD",
+   "type": "server"
+  },
+  {
+   "community_env": "SNMP_COMMUNITY",
+   "host": "192.168.1.20",
+   "name": "NAS-Storage",
+   "type": "storage"
+  },
+  {
+   "community_env": "SNMP_COMMUNITY",
+   "host": "192.168.1.50",
+   "name": "PC-Office",
+   "type": "pc"
+  },
+  {
+   "host": "127.0.0.1",
+   "method": "local",
+   "name": "Linux-Lab",
+   "type": "server"
+  }
+ ],
+ "alerts": {
+  "enabled": true,
+  "device_down_cycles": 2,
+  "snmp_fail_cycles": 3,
+  "interface_down_cycles": 2,
+  "utilization_pct": 80,
+  "utilization_cycles": 3,
+  "error_delta": 100,
+  "cooldown_minutes": 30,
+  "link_mbps": {
+   "FortiGate-60E/wan1": 300
+  },
+  "email": null,
+  "telegram": null,
+  "webhook": null,
+  "_comment_email": {
+   "host": "smtp.gmail.com",
+   "port": 587,
+   "user": "you@gmail.com",
+   "from": "you@gmail.com",
+   "to": [
+    "you@gmail.com"
+   ],
+   "password_env": "ALERT_SMTP_PASSWORD"
+  },
+  "_comment_telegram": {
+   "chat_id": "123456789",
+   "token_env": "ALERT_TELEGRAM_TOKEN"
+  }
+ }
+}
